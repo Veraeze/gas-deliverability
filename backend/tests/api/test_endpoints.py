@@ -146,3 +146,12 @@ def test_report_endpoint_returns_pdf(client):
 def test_report_endpoint_rejects_invalid_inputs(client):
     issues = assert_failure_shape(client.post("/api/reports", json=s.request_dict(pwf=[1800.0, 1600.0, 2050.0, 1200.0])))
     assert issues[0]["code"] == "PWF_NOT_BELOW_PR"
+
+
+def test_absurd_fit_returns_422_not_500(client):
+    from tests.fixtures import synthetic
+
+    body = synthetic.request_dict(pr=1e9, pwf=[1800.0, 1600.0, 1400.0], rates=[1000.0, 2000.0, 3000.0])
+    response = client.post("/api/analyses", json=body)
+    assert response.status_code == 422
+    assert "FIT_OUT_OF_NUMERIC_RANGE" in [i["code"] for i in response.json()["issues"]]

@@ -62,6 +62,15 @@ def test_fit_rejected_when_rate_falls_with_drawdown(make_request):
     assert IssueCode.N_NOT_POSITIVE in {i.code for i in result.issues}
 
 
+def test_absurd_fit_is_reported_not_crashed(make_request):
+    # Reservoir pressure 1e9 psia makes every drawdown nearly identical, so the
+    # fitted n is enormous and the predicted rates overflow a float.
+    request = make_request(pr=1e9, pwf=[1800.0, 1600.0, 1400.0], rates=[1000.0, 2000.0, 3000.0])
+    with pytest.raises(AnalysisInputError) as caught:
+        run_analysis(request)
+    assert IssueCode.FIT_OUT_OF_NUMERIC_RANGE in [i.code for i in caught.value.issues]
+
+
 def test_invalid_inputs_raise_with_all_issues(make_request):
     request = make_request(pwf=[2050.0, *s.PWF[1:]], rates=[*s.B_RATES[:3], -1.0])
     with pytest.raises(AnalysisInputError) as caught:

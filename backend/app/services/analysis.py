@@ -50,36 +50,49 @@ def run_analysis(request: AnalysisRequest) -> AnalysisResponse:
         [p.gas_rate_mscf_d for p in fit_points],
     )
 
-    # Every observation is evaluated, including those excluded from the fit.
-    evaluations = evaluate_points(fit, pr, validation.valid_points)
-    fit_issues = check_fit(fit, pr, evaluations)
-    issues = validation.issues + fit_issues
-
     fit_pwf = [p.flowing_bhp_psia for p in fit_points]
     tested_range = (min(fit_pwf), max(fit_pwf))
 
-    if has_errors(fit_issues):
-        status = "fit_rejected"
-        aof = None
-        curve = None
-    else:
-        status = "completed_with_warnings" if issues else "completed"
-        aof = AbsoluteOpenFlow(
-            aof_mscf_d=backpressure.absolute_open_flow(fit.c, fit.n, pr),
-            basis="Theoretical extrapolation to Pwf = 0 psia. Not an achievable operating rate.",
-            drawdown_coverage=drawdown_coverage(pr, evaluations),
-        )
-        curve = Curve(
-            tested_pwf_range_psia=tested_range,
-            points=[
-                CurvePointOut(
-                    flowing_bhp_psia=pt.flowing_bhp_psia,
-                    gas_rate_mscf_d=pt.gas_rate_mscf_d,
-                    within_tested_range=pt.within_tested_range,
+    try:
+        # Every observation is evaluated, including those excluded from the fit.
+        evaluations = evaluate_points(fit, pr, validation.valid_points)
+        fit_issues = check_fit(fit, pr, evaluations)
+        issues = validation.issues + fit_issues
+
+        if has_errors(fit_issues):
+            status = "fit_rejected"
+            aof = None
+            curve = None
+        else:
+            status = "completed_with_warnings" if issues else "completed"
+            aof = AbsoluteOpenFlow(
+                aof_mscf_d=backpressure.absolute_open_flow(fit.c, fit.n, pr),
+                basis="Theoretical extrapolation to Pwf = 0 psia. Not an achievable operating rate.",
+                drawdown_coverage=drawdown_coverage(pr, evaluations),
+            )
+            curve = Curve(
+                tested_pwf_range_psia=tested_range,
+                points=[
+                    CurvePointOut(
+                        flowing_bhp_psia=pt.flowing_bhp_psia,
+                        gas_rate_mscf_d=pt.gas_rate_mscf_d,
+                        within_tested_range=pt.within_tested_range,
+                    )
+                    for pt in backpressure.deliverability_curve(fit.c, fit.n, pr, tested_range)
+                ],
+            )
+    except ArithmeticError:
+        # The regression ran, but its C and n give rates too large or too
+        # small to represent. Only nonsensical data gets here.
+        raise AnalysisInputError(
+            validation.issues
+            + [
+                error(
+                    IssueCode.FIT_OUT_OF_NUMERIC_RANGE,
+                    f"Fitted n = {fit.n:.3g} gives rates outside the computable range. Check the test data.",
                 )
-                for pt in backpressure.deliverability_curve(fit.c, fit.n, pr, tested_range)
-            ],
-        )
+            ]
+        ) from None
 
     well = request.well
     return AnalysisResponse(

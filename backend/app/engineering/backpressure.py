@@ -70,7 +70,8 @@ def deliverability_curve(
         raise ValueError("A curve needs at least 2 points.")
     low, high = tested_pwf_range_psia
     pwf_values = np.linspace(0.0, reservoir_pressure_psia, points)
-    rates = c * pressure_squared_drawdown(reservoir_pressure_psia, pwf_values) ** n
+    with np.errstate(over="raise"):
+        rates = c * pressure_squared_drawdown(reservoir_pressure_psia, pwf_values) ** n
     # linspace can land a hair above Pr through rounding; the last point
     # is exactly Pr, where the rate is exactly zero.
     rates[-1] = 0.0

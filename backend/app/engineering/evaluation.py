@@ -50,6 +50,10 @@ def evaluate_points(fit: BackPressureFit, reservoir_pressure_psia: float, points
     for point in points:
         delta_p2 = reservoir_pressure_psia**2 - point.flowing_bhp_psia**2
         predicted = fit.c * delta_p2**fit.n
+        if not (math.isfinite(predicted) and predicted > 0):
+            # Only reachable with absurd parameters (n in the tens); the
+            # service turns this into an input issue instead of a crash.
+            raise OverflowError("predicted rate is outside the floating-point range")
         residual = point.gas_rate_mscf_d - predicted
         evaluations.append(
             PointEvaluation(
