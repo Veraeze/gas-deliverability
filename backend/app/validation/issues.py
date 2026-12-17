@@ -16,6 +16,10 @@ class Severity(StrEnum):
 
 
 class IssueCode(StrEnum):
+    # Request structure (reported by Pydantic, translated in app/api/errors.py)
+    MALFORMED_REQUEST = "MALFORMED_REQUEST"
+    INVALID_INPUT = "INVALID_INPUT"
+
     # Well and reservoir information
     WELL_NAME_MISSING = "WELL_NAME_MISSING"
     ANALYSIS_DATE_MISSING = "ANALYSIS_DATE_MISSING"
@@ -51,6 +55,10 @@ class IssueCode(StrEnum):
     LOW_R_SQUARED = "LOW_R_SQUARED"
     LARGE_RESIDUAL = "LARGE_RESIDUAL"
     LOW_DRAWDOWN_COVERAGE = "LOW_DRAWDOWN_COVERAGE"
+
+    # The pressure calculator
+    SCENARIO_PWF_MISSING = "SCENARIO_PWF_MISSING"
+    SCENARIO_PWF_OUT_OF_RANGE = "SCENARIO_PWF_OUT_OF_RANGE"
 
 
 class Issue(BaseModel):

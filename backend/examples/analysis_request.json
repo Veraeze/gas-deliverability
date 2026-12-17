@@ -1,0 +1,35 @@
+{
+  "well": {
+    "well_name": "SYN-1",
+    "field_name": "Synthetic field",
+    "reservoir_zone": "Demo sand",
+    "analysis_date": "2026-12-17"
+  },
+  "reservoir_pressure_psia": 2000.0,
+  "observations": [
+    {
+      "test_id": "1",
+      "gas_rate_mscf_d": 2608.9,
+      "flowing_bhp_psia": 1800.0,
+      "use_in_fit": true
+    },
+    {
+      "test_id": "2",
+      "gas_rate_mscf_d": 4096.7,
+      "flowing_bhp_psia": 1600.0,
+      "use_in_fit": true
+    },
+    {
+      "test_id": "3",
+      "gas_rate_mscf_d": 5692.1,
+      "flowing_bhp_psia": 1400.0,
+      "use_in_fit": true
+    },
+    {
+      "test_id": "4",
+      "gas_rate_mscf_d": 6625.2,
+      "flowing_bhp_psia": 1200.0,
+      "use_in_fit": true
+    }
+  ]
+}

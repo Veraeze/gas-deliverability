@@ -12,3 +12,12 @@ def make_request():
         return AnalysisRequest.model_validate(synthetic.request_dict(**kwargs))
 
     return build
+
+
+@pytest.fixture
+def client():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    return TestClient(app)
