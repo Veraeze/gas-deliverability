@@ -1,0 +1,7 @@
+{
+    "flowing_bhp_psia": 1000.0,
+    "delta_p_squared_psia2": 3000000.0,
+    "gas_rate_mscf_d": 7504.569310981894,
+    "within_tested_range": false,
+    "note": "1,000 psia is below the lowest tested flowing pressure (1,200 psia). This rate is extrapolated beyond the test data."
+}

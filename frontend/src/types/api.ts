@@ -106,6 +106,14 @@ export interface CurvePoint {
   within_tested_range: boolean
 }
 
+export interface ScenarioResponse {
+  flowing_bhp_psia: number
+  delta_p_squared_psia2: number
+  gas_rate_mscf_d: number
+  within_tested_range: boolean
+  note: string
+}
+
 export interface ValidationFailure {
   status: 'validation_failed'
   issues: Issue[]

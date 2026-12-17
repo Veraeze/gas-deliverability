@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { analyse } from './api/client'
+import { analyse, report } from './api/client'
+import { BackPressurePlot } from './charts/BackPressurePlot'
+import { backPressureSeries } from './charts/chartData'
+import { ChartLegend } from './charts/ChartLegend'
+import { DeliverabilityCurve } from './charts/DeliverabilityCurve'
+import './charts/Charts.css'
 import { SectionHeading } from './components/SectionHeading'
 import { TitleBlock } from './components/TitleBlock'
 import { ObservationsTable } from './forms/ObservationsTable'
@@ -12,7 +17,8 @@ import { FitTable } from './results/FitTable'
 import { IssuesList } from './results/IssuesList'
 import { LimitationsNote } from './results/LimitationsNote'
 import { ParametersPanel } from './results/ParametersPanel'
-import type { AnalysisResponse, Issue } from './types/api'
+import { PressureCalculator } from './results/PressureCalculator'
+import type { AnalysisRequest, AnalysisResponse, Issue, ScenarioResponse } from './types/api'
 import './App.css'
 
 type Phase =
@@ -20,11 +26,13 @@ type Phase =
   | { kind: 'running' }
   | { kind: 'invalid'; issues: Issue[] }
   | { kind: 'failed'; message: string }
-  | { kind: 'done'; result: AnalysisResponse; sentRequest: string }
+  | { kind: 'done'; result: AnalysisResponse; sentRequest: string; request: AnalysisRequest }
 
 export default function App() {
   const [form, setForm] = useState<AnalysisForm>(blankForm)
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
+  const [selected, setSelected] = useState<ScenarioResponse | null>(null)
+  const [reportState, setReportState] = useState<{ busy: boolean; error: string | null }>({ busy: false, error: null })
 
   const patch = (changes: Partial<AnalysisForm>) => setForm((current) => ({ ...current, ...changes }))
 
@@ -40,10 +48,28 @@ export default function App() {
       return
     }
     setPhase({ kind: 'running' })
+    setSelected(null)
+    setReportState({ busy: false, error: null })
     const outcome = await analyse(request)
-    if (outcome.kind === 'ok') setPhase({ kind: 'done', result: outcome.data, sentRequest: JSON.stringify(request) })
+    if (outcome.kind === 'ok') setPhase({ kind: 'done', result: outcome.data, sentRequest: JSON.stringify(request), request })
     else if (outcome.kind === 'invalid') setPhase({ kind: 'invalid', issues: outcome.issues })
     else setPhase({ kind: 'failed', message: outcome.message })
+  }
+
+  async function downloadReport(request: AnalysisRequest) {
+    setReportState({ busy: true, error: null })
+    const outcome = await report(request)
+    if (outcome.kind !== 'ok') {
+      setReportState({ busy: false, error: outcome.kind === 'failed' ? outcome.message : 'Report could not be built from these inputs.' })
+      return
+    }
+    const url = URL.createObjectURL(outcome.data.blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = outcome.data.filename
+    link.click()
+    URL.revokeObjectURL(url)
+    setReportState({ busy: false, error: null })
   }
 
   function loadExample() {
@@ -116,13 +142,55 @@ export default function App() {
                 </div>
               )}
               <section aria-labelledby="summary-heading" className="results__section">
-                <SectionHeading title="Summary" id="summary-heading" />
+                <SectionHeading
+                  title="Summary"
+                  id="summary-heading"
+                  aside={
+                    <button type="button" className="text-button" disabled={reportState.busy} onClick={() => void downloadReport(phase.request)}>
+                      {reportState.busy ? 'Preparing PDF…' : 'Download report (PDF)'}
+                    </button>
+                  }
+                />
+                {reportState.error && (
+                  <div className="notice notice--error" role="alert">
+                    {reportState.error}
+                  </div>
+                )}
                 <AnalysisSummary result={phase.result} />
               </section>
               <section aria-labelledby="params-heading" className="results__section">
                 <SectionHeading title="Deliverability" id="params-heading" />
                 <ParametersPanel result={phase.result} />
               </section>
+              <section aria-labelledby="curves-heading" className="results__section">
+                <SectionHeading title="Curves" id="curves-heading" />
+                <div className="charts">
+                  <div className="charts__panel">
+                    <p className="micro charts__title">Deliverability</p>
+                    <DeliverabilityCurve
+                      result={phase.result}
+                      selected={selected ? { q: selected.gas_rate_mscf_d, pwf: selected.flowing_bhp_psia } : null}
+                    />
+                  </div>
+                  <div className="charts__panel">
+                    <p className="micro charts__title">
+                      Back-pressure, log–log <span className="num charts__slope">· slope 1/n = {backPressureSeries(phase.result).slope.toFixed(3)}</span>
+                    </p>
+                    <BackPressurePlot result={phase.result} />
+                  </div>
+                </div>
+                <ChartLegend />
+              </section>
+              {phase.result.status !== 'fit_rejected' && (
+                <section aria-labelledby="rate-heading" className="results__section">
+                  <SectionHeading title="Rate at pressure" id="rate-heading" />
+                  <PressureCalculator
+                    analysis={phase.request}
+                    reservoirPressure={phase.result.summary.reservoir_pressure_psia}
+                    onResult={setSelected}
+                  />
+                </section>
+              )}
               <section aria-labelledby="fit-heading" className="results__section">
                 <SectionHeading title="Test fit" id="fit-heading" />
                 <FitTable result={phase.result} />

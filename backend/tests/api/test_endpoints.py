@@ -132,4 +132,17 @@ def test_scenario_errors_inside_analysis_name_the_test(client):
 
 def test_openapi_docs_available(client):
     paths = client.get("/openapi.json").json()["paths"]
-    assert {"/api/health", "/api/analyses", "/api/scenarios"} <= set(paths)
+    assert {"/api/health", "/api/analyses", "/api/scenarios", "/api/reports"} <= set(paths)
+
+
+def test_report_endpoint_returns_pdf(client):
+    response = client.post("/api/reports", json=s.request_dict())
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.headers["content-disposition"] == 'attachment; filename="SYN-1_deliverability_2026-12-17.pdf"'
+    assert response.content.startswith(b"%PDF")
+
+
+def test_report_endpoint_rejects_invalid_inputs(client):
+    issues = assert_failure_shape(client.post("/api/reports", json=s.request_dict(pwf=[1800.0, 1600.0, 2050.0, 1200.0])))
+    assert issues[0]["code"] == "PWF_NOT_BELOW_PR"

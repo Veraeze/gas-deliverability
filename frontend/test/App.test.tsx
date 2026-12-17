@@ -5,6 +5,7 @@ import App from '../src/App'
 import completed from './fixtures/analysis-completed.json'
 import warnings from './fixtures/analysis-warnings.json'
 import failed from './fixtures/validation-failed.json'
+import scenario1000 from './fixtures/scenario-1000.json'
 
 // These fixtures are real responses saved from the FastAPI backend, so a
 // change in the API shape shows up here as a failing test.
@@ -108,5 +109,66 @@ describe('App', () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'))
     await runExample()
     expect(await screen.findByRole('alert')).toHaveTextContent(/backend running on port 8000/)
+  })
+
+  it('calculates the rate at a chosen pressure with the analysed inputs', async () => {
+    const fetchMock = mockFetch(200, completed)
+    const user = await runExample()
+    await screen.findByText('Summary')
+
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(scenario1000), { status: 200, headers: { 'Content-Type': 'application/json' } }),
+    )
+    await user.type(screen.getByPlaceholderText('0 to 2,000'), '1000')
+    await user.click(screen.getByRole('button', { name: 'Calculate' }))
+
+    expect(await screen.findByText('7,505')).toBeInTheDocument()
+    expect(screen.getByText('Extrapolated', { selector: '.calculator__range' })).toBeInTheDocument()
+    const [url, init] = fetchMock.mock.calls[1]
+    expect(url).toBe('/api/scenarios')
+    const sent = JSON.parse(String(init?.body))
+    expect(sent.flowing_bhp_psia).toBe(1000)
+    expect(sent.analysis.reservoir_pressure_psia).toBe(2000)
+  })
+
+  it('rejects a non-numeric pressure without calling the server', async () => {
+    const fetchMock = mockFetch(200, completed)
+    const user = await runExample()
+    await screen.findByText('Summary')
+    await user.type(screen.getByPlaceholderText('0 to 2,000'), '1,000')
+    await user.click(screen.getByRole('button', { name: 'Calculate' }))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText('Predicted rate')).not.toBeInTheDocument()
+  })
+
+  it('downloads the PDF report under the server file name', async () => {
+    const fetchMock = mockFetch(200, completed)
+    const user = await runExample()
+    await screen.findByText('Summary')
+
+    fetchMock.mockResolvedValueOnce(
+      new Response('%PDF-1.4', {
+        status: 200,
+        headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="SYN-1_deliverability_2026-12-17.pdf"' },
+      }),
+    )
+    URL.createObjectURL = vi.fn(() => 'blob:report')
+    URL.revokeObjectURL = vi.fn()
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+
+    await user.click(screen.getByRole('button', { name: 'Download report (PDF)' }))
+
+    await vi.waitFor(() => expect(click).toHaveBeenCalledTimes(1))
+    const link = click.mock.contexts[0] as HTMLAnchorElement
+    expect(link.download).toBe('SYN-1_deliverability_2026-12-17.pdf')
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/reports')
+  })
+
+  it('draws both charts once results arrive', async () => {
+    mockFetch(200, completed)
+    await runExample()
+    await screen.findByText('Summary')
+    expect(screen.getByText('Deliverability', { selector: '.charts__title' })).toBeInTheDocument()
+    expect(screen.getByText(/slope 1\/n = 1\.285/)).toBeInTheDocument()
   })
 })

@@ -75,6 +75,11 @@
   cursor: pointer;
 }
 
+.text-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .text-button:hover {
   color: var(--signal);
 }

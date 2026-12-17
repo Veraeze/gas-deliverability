@@ -5,7 +5,7 @@ equation to multi-rate test data, reports C, n, log-scale fit statistics and
 theoretical AOF, and plots the deliverability curve. React + TypeScript,
 FastAPI, NumPy/SciPy.
 
-> Work in progress. Milestone 4 of 6: frontend. Charts, the pressure calculator and the report arrive in Milestone 5.
+> Work in progress. Milestone 5 of 6: charts, pressure calculator and PDF report.
 > The full README (method, limitations, API, screenshots) arrives in Milestone 6.
 
 ## Method in one line
@@ -37,10 +37,13 @@ Interactive documentation: http://127.0.0.1:8000/docs
 | GET /api/health | the server is running |
 | POST /api/analyses | fit C and n, return statistics, residuals, AOF and the curve |
 | POST /api/scenarios | predicted rate at one selected flowing pressure |
+| POST /api/reports | the same analysis as a PDF report (downloaded as a file) |
 
 Example requests are in `backend/examples/`. Every input problem returns
 HTTP 422 as `{"status": "validation_failed", "issues": [...]}`, each issue
-naming the test and field it concerns.
+naming the test and field it concerns. The scenario and report endpoints
+re-run the analysis on the server from the submitted inputs, so a report
+always matches its own data.
 
 ## Frontend setup (Node 22.12 or newer)
 
@@ -64,6 +67,7 @@ port 8000. Other commands: `npm test`, `npm run build`, `npm run lint`.
 | `app/schemas/` | Pydantic request and response models |
 | `app/validation/` | engineering checks, reported as errors or warnings |
 | `app/engineering/` | Δp², rate at Pwf, AOF, curve, regression, fit evaluation, limitations |
+| `app/reporting/` | PDF report (ReportLab) with both charts; IBM Plex fonts bundled under the SIL Open Font License |
 | `tests/` | pytest suites; synthetic datasets documented in `tests/fixtures/README.md` |
 
 The engineering modules do not import FastAPI and are tested without a server.
@@ -75,6 +79,7 @@ The engineering modules do not import FastAPI and are tested without a server.
 | `src/types/api.ts` | TypeScript mirror of the API request and response models |
 | `src/api/client.ts` | calls the API; every call ends as ok, invalid (422) or failed |
 | `src/forms/` | well, reservoir and test-observation inputs; text is parsed, never corrected |
-| `src/results/` | summary, parameters, fit table, engineering notes, limitations |
+| `src/results/` | summary, parameters, fit table, warnings, limitations, rate-at-pressure calculator |
+| `src/charts/` | deliverability curve and log–log back-pressure plot (Recharts); series built in `chartData.ts` |
 | `src/components/` | title block, section headings, ruled input cells |
 | `test/` | Vitest + React Testing Library; `test/fixtures/` holds real API responses |
