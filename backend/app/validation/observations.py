@@ -89,10 +89,8 @@ def _check_reservoir_pressure(pr: float | None, issues: list[Issue]) -> float | 
         issues.append(
             warning(
                 IssueCode.HIGH_RESERVOIR_PRESSURE,
-                f"Average reservoir pressure is {fmt(pr)} psia. The pressure-squared method assumes "
-                "gas viscosity times Z-factor is roughly constant, which becomes less reliable above "
-                f"about {fmt(config.PRESSURE_SQUARED_ADVISORY_PSIA)} psia. Pseudopressure analysis "
-                "is the more rigorous approach at these pressures.",
+                f"Pr is above {fmt(config.PRESSURE_SQUARED_ADVISORY_PSIA)} psia, where pressure-squared "
+                "is less reliable. Pseudopressure is more rigorous.",
                 **where,
             )
         )
@@ -131,11 +129,11 @@ def _check_observation(
         issues.append(error(code, f"{label}: {message}", field=field_name, **where))
 
     if not test_id:
-        add_error(IssueCode.TEST_ID_MISSING, "enter a test identifier or sequence number.", "test_id")
+        add_error(IssueCode.TEST_ID_MISSING, "enter a test ID.", "test_id")
     elif _normalised_id(test_id) in duplicate_ids:
         add_error(
             IssueCode.DUPLICATE_TEST_ID,
-            "another test has the same identifier. Each test needs its own identifier.",
+            "test ID is used more than once.",
             "test_id",
         )
 
@@ -182,9 +180,8 @@ def _check_observation(
         issues.append(
             warning(
                 IssueCode.SMALL_DRAWDOWN,
-                f"{label}: the drawdown is only {fmt(pr - pwf)} psia, under "
-                f"{fmt(config.MIN_DRAWDOWN_FRACTION * 100, 0)}% of reservoir pressure. Small gauge "
-                "errors have a large effect on \u0394p\u00b2 at this drawdown.",
+                f"{label}: drawdown is only {fmt(pr - pwf)} psia "
+                f"(under {fmt(config.MIN_DRAWDOWN_FRACTION * 100, 0)}% of Pr). Gauge error dominates \u0394p\u00b2.",
                 field="flowing_bhp_psia",
                 **where,
             )
@@ -202,8 +199,8 @@ def _check_series(result: ValidationResult, pr: float | None, issues: list[Issue
         issues.append(
             error(
                 IssueCode.INSUFFICIENT_POINTS,
-                f"At least {config.MIN_FIT_POINTS} valid test points marked \u201cUse in fit\u201d are "
-                f"needed for the regression. {len(fit_points)} available.",
+                f"At least {config.MIN_FIT_POINTS} valid points are needed in the fit; "
+                f"{len(fit_points)} available.",
             )
         )
         return
@@ -212,8 +209,8 @@ def _check_series(result: ValidationResult, pr: float | None, issues: list[Issue
         issues.append(
             warning(
                 IssueCode.THREE_POINTS_ONLY,
-                f"Only {config.MIN_FIT_POINTS} test points are in the fit. With so few observations "
-                "the confidence in C and n is limited. A conventional multi-point test uses four or more.",
+                f"Only {config.MIN_FIT_POINTS} points in the fit, so confidence in C and n is limited. "
+                "Four or more is preferred.",
             )
         )
 
@@ -225,16 +222,14 @@ def _check_series(result: ValidationResult, pr: float | None, issues: list[Issue
         issues.append(
             error(
                 IssueCode.NO_DRAWDOWN_VARIATION,
-                "Every test in the fit has the same flowing pressure, so the slope n cannot be "
-                "determined. The tests must be run at different drawdowns.",
+                "All tests in the fit have the same Pwf, so n cannot be determined.",
             )
         )
     elif largest < config.MIN_DELTA_P2_SPREAD_RATIO * smallest:
         issues.append(
             warning(
                 IssueCode.NARROW_DRAWDOWN_RANGE,
-                f"The largest pressure-squared drawdown is only {fmt(largest / smallest)} times the "
-                "smallest. Such a narrow spread makes the fitted slope n sensitive to small errors.",
+                f"\u0394p\u00b2 spans only {fmt(largest / smallest)}\u00d7. n is sensitive to small errors.",
             )
         )
 
@@ -246,17 +241,12 @@ def _check_duplicates(points: list[TestPoint], issues: list[Issue]) -> None:
                 continue
             if a.gas_rate_mscf_d == b.gas_rate_mscf_d:
                 code = IssueCode.DUPLICATE_OBSERVATION
-                message = (
-                    f"Tests {a.test_id} and {b.test_id} have identical rate and pressure "
-                    f"({fmt(a.gas_rate_mscf_d)} Mscf/d at {fmt(a.flowing_bhp_psia)} psia). "
-                    "Check whether one is a repeated entry; if both are kept, that point counts twice in the fit."
-                )
+                message = f"Tests {a.test_id} and {b.test_id} are identical. Check for a repeated entry."
             else:
                 code = IssueCode.SAME_PWF_DIFFERENT_RATE
                 message = (
-                    f"Tests {a.test_id} and {b.test_id} have the same flowing pressure "
-                    f"({fmt(a.flowing_bhp_psia)} psia) but different rates "
-                    f"({fmt(a.gas_rate_mscf_d)} and {fmt(b.gas_rate_mscf_d)} Mscf/d). Check both entries."
+                    f"Tests {a.test_id} and {b.test_id}: same Pwf ({fmt(a.flowing_bhp_psia)} psia), "
+                    "different rates."
                 )
             for point in (a, b):
                 issues.append(warning(code, message, test_id=point.test_id, row=point.row))
@@ -270,10 +260,8 @@ def _check_rate_trend(fit_points: list[TestPoint], issues: list[Issue]) -> None:
             continue
         if lower_p.gas_rate_mscf_d <= higher_p.gas_rate_mscf_d:
             message = (
-                f"Test {lower_p.test_id} flowed at a lower pressure ({fmt(lower_p.flowing_bhp_psia)} psia) "
-                f"than test {higher_p.test_id} ({fmt(higher_p.flowing_bhp_psia)} psia) but did not give a "
-                f"higher rate ({fmt(lower_p.gas_rate_mscf_d)} vs {fmt(higher_p.gas_rate_mscf_d)} Mscf/d). "
-                "This suggests flow that had not stabilised or a measurement error."
+                f"Test {lower_p.test_id} has a lower Pwf than test {higher_p.test_id} but no higher rate. "
+                "Possibly unstabilised flow or a measurement error."
             )
             for point in (higher_p, lower_p):
                 issues.append(warning(IssueCode.RATE_NOT_INCREASING, message, test_id=point.test_id, row=point.row))

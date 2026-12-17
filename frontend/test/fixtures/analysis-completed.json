@@ -1,0 +1,616 @@
+{
+  "status": "completed",
+  "summary": {
+    "well": {
+      "well_name": "SYN-1",
+      "field_name": "Synthetic field",
+      "reservoir_zone": "Demo sand",
+      "analysis_date": "2026-12-17"
+    },
+    "reservoir_pressure_psia": 2000.0,
+    "observations_supplied": 4,
+    "observations_used": 4
+  },
+  "method": {
+    "equation": "q = C (Pr\u00b2 \u2212 Pwf\u00b2)^n",
+    "regression": "Ordinary least squares of ln(q) on ln(Pr\u00b2 \u2212 Pwf\u00b2), using every test marked \u201cUse in fit\u201d",
+    "statistics_scale": "natural_log"
+  },
+  "parameters": {
+    "c": 0.06846160231204317,
+    "c_units": "Mscf/d / (psia\u00b2)^0.7781",
+    "ln_c": -2.6814822410701016,
+    "n": 0.778104734410638,
+    "n_standard_error": 0.03336488772461771,
+    "n_confidence_95": [
+      0.6345472091645272,
+      0.9216622596567488
+    ]
+  },
+  "fit_statistics": {
+    "r_squared_log": 0.9963361380765953,
+    "rmse_log": 0.021629824641176167,
+    "points_used": 4,
+    "degrees_of_freedom": 2
+  },
+  "aof": {
+    "aof_mscf_d": 9387.310768530402,
+    "basis": "Theoretical extrapolation to Pwf = 0 psia. Not an achievable operating rate.",
+    "drawdown_coverage": 0.64
+  },
+  "observations": [
+    {
+      "row": 1,
+      "test_id": "1",
+      "use_in_fit": true,
+      "gas_rate_mscf_d": 2608.9,
+      "flowing_bhp_psia": 1800.0,
+      "delta_p_squared_psia2": 760000.0,
+      "predicted_rate_mscf_d": 2578.3148960102126,
+      "residual_log": 0.011792632095732891,
+      "residual_mscf_d": 30.585103989787513,
+      "residual_percent": 1.1862439315351327
+    },
+    {
+      "row": 2,
+      "test_id": "2",
+      "use_in_fit": true,
+      "gas_rate_mscf_d": 4096.7,
+      "flowing_bhp_psia": 1600.0,
+      "delta_p_squared_psia2": 1440000.0,
+      "predicted_rate_mscf_d": 4239.338260610737,
+      "residual_log": -0.03422541487967479,
+      "residual_mscf_d": -142.63826061073723,
+      "residual_percent": -3.36463504071006
+    },
+    {
+      "row": 3,
+      "test_id": "3",
+      "use_in_fit": true,
+      "gas_rate_mscf_d": 5692.1,
+      "flowing_bhp_psia": 1400.0,
+      "delta_p_squared_psia2": 2040000.0,
+      "predicted_rate_mscf_d": 5559.044685192644,
+      "residual_log": 0.023652974300576446,
+      "residual_mscf_d": 133.0553148073568,
+      "residual_percent": 2.393492449552884
+    },
+    {
+      "row": 4,
+      "test_id": "4",
+      "use_in_fit": true,
+      "gas_rate_mscf_d": 6625.2,
+      "flowing_bhp_psia": 1200.0,
+      "delta_p_squared_psia2": 2560000.0,
+      "predicted_rate_mscf_d": 6633.288946864558,
+      "residual_log": -0.0012201915166336619,
+      "residual_mscf_d": -8.088946864558238,
+      "residual_percent": -0.12194473856565144
+    }
+  ],
+  "curve": {
+    "tested_pwf_range_psia": [
+      1200.0,
+      1800.0
+    ],
+    "points": [
+      {
+        "flowing_bhp_psia": 0.0,
+        "gas_rate_mscf_d": 9387.310768530402,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 20.0,
+        "gas_rate_mscf_d": 9386.580329330875,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 40.0,
+        "gas_rate_mscf_d": 9384.388914464962,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 60.0,
+        "gas_rate_mscf_d": 9380.736232011752,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 80.0,
+        "gas_rate_mscf_d": 9375.621795039633,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 100.0,
+        "gas_rate_mscf_d": 9369.044921009838,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 120.0,
+        "gas_rate_mscf_d": 9361.00473093881,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 140.0,
+        "gas_rate_mscf_d": 9351.500148316778,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 160.0,
+        "gas_rate_mscf_d": 9340.529897779104,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 180.0,
+        "gas_rate_mscf_d": 9328.092503526248,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 200.0,
+        "gas_rate_mscf_d": 9314.18628748731,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 220.0,
+        "gas_rate_mscf_d": 9298.809367221313,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 240.0,
+        "gas_rate_mscf_d": 9281.959653549438,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 260.0,
+        "gas_rate_mscf_d": 9263.63484791058,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 280.0,
+        "gas_rate_mscf_d": 9243.832439431533,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 300.0,
+        "gas_rate_mscf_d": 9222.549701702164,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 320.0,
+        "gas_rate_mscf_d": 9199.783689244789,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 340.0,
+        "gas_rate_mscf_d": 9175.531233665864,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 360.0,
+        "gas_rate_mscf_d": 9149.788939476777,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 380.0,
+        "gas_rate_mscf_d": 9122.553179569364,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 400.0,
+        "gas_rate_mscf_d": 9093.820090330173,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 420.0,
+        "gas_rate_mscf_d": 9063.585566376145,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 440.0,
+        "gas_rate_mscf_d": 9031.845254892618,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 460.0,
+        "gas_rate_mscf_d": 8998.594549552867,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 480.0,
+        "gas_rate_mscf_d": 8963.828583996401,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 500.0,
+        "gas_rate_mscf_d": 8927.542224841241,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 520.0,
+        "gas_rate_mscf_d": 8889.730064202995,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 540.0,
+        "gas_rate_mscf_d": 8850.386411691235,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 560.0,
+        "gas_rate_mscf_d": 8809.505285850795,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 580.0,
+        "gas_rate_mscf_d": 8767.08040501281,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 600.0,
+        "gas_rate_mscf_d": 8723.105177516916,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 620.0,
+        "gas_rate_mscf_d": 8677.572691262554,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 640.0,
+        "gas_rate_mscf_d": 8630.475702543363,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 660.0,
+        "gas_rate_mscf_d": 8581.806624114264,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 680.0,
+        "gas_rate_mscf_d": 8531.557512436108,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 700.0,
+        "gas_rate_mscf_d": 8479.720054037412,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 720.0,
+        "gas_rate_mscf_d": 8426.285550926843,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 740.0,
+        "gas_rate_mscf_d": 8371.244904983561,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 760.0,
+        "gas_rate_mscf_d": 8314.588601245312,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 780.0,
+        "gas_rate_mscf_d": 8256.306690006006,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 800.0,
+        "gas_rate_mscf_d": 8196.388767625502,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 820.0,
+        "gas_rate_mscf_d": 8134.823955944242,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 840.0,
+        "gas_rate_mscf_d": 8071.60088018393,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 860.0,
+        "gas_rate_mscf_d": 8006.707645202871,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 880.0,
+        "gas_rate_mscf_d": 7940.131809960112,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 900.0,
+        "gas_rate_mscf_d": 7871.860360026457,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 920.0,
+        "gas_rate_mscf_d": 7801.879677962128,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 940.0,
+        "gas_rate_mscf_d": 7730.175511360179,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 960.0,
+        "gas_rate_mscf_d": 7656.732938331257,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 980.0,
+        "gas_rate_mscf_d": 7581.536330178631,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1000.0,
+        "gas_rate_mscf_d": 7504.569310981894,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1020.0,
+        "gas_rate_mscf_d": 7425.814713772927,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1040.0,
+        "gas_rate_mscf_d": 7345.254532947727,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1060.0,
+        "gas_rate_mscf_d": 7262.869872511812,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1080.0,
+        "gas_rate_mscf_d": 7178.640889703939,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1100.0,
+        "gas_rate_mscf_d": 7092.546733481648,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1120.0,
+        "gas_rate_mscf_d": 7004.565477281177,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1140.0,
+        "gas_rate_mscf_d": 6914.674045381694,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1160.0,
+        "gas_rate_mscf_d": 6822.8481321073305,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1180.0,
+        "gas_rate_mscf_d": 6729.062112987674,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1200.0,
+        "gas_rate_mscf_d": 6633.288946864558,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1220.0,
+        "gas_rate_mscf_d": 6535.500067776416,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1240.0,
+        "gas_rate_mscf_d": 6435.665265265923,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1260.0,
+        "gas_rate_mscf_d": 6333.75255153598,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1280.0,
+        "gas_rate_mscf_d": 6229.728013615429,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1300.0,
+        "gas_rate_mscf_d": 6123.555648379491,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1320.0,
+        "gas_rate_mscf_d": 6015.197177888377,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1340.0,
+        "gas_rate_mscf_d": 5904.611842045018,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1360.0,
+        "gas_rate_mscf_d": 5791.756165009398,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1380.0,
+        "gas_rate_mscf_d": 5676.583691116374,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1400.0,
+        "gas_rate_mscf_d": 5559.044685192644,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1420.0,
+        "gas_rate_mscf_d": 5439.085791112378,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1440.0,
+        "gas_rate_mscf_d": 5316.649641112015,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1460.0,
+        "gas_rate_mscf_d": 5191.674406725375,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1480.0,
+        "gas_rate_mscf_d": 5064.09328009681,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1500.0,
+        "gas_rate_mscf_d": 4933.833871741872,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1520.0,
+        "gas_rate_mscf_d": 4800.817507359018,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1540.0,
+        "gas_rate_mscf_d": 4664.958401785031,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1560.0,
+        "gas_rate_mscf_d": 4526.162682256183,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1580.0,
+        "gas_rate_mscf_d": 4384.327225253997,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1600.0,
+        "gas_rate_mscf_d": 4239.338260610737,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1620.0,
+        "gas_rate_mscf_d": 4091.0696821011366,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1640.0,
+        "gas_rate_mscf_d": 3939.3809837797003,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1660.0,
+        "gas_rate_mscf_d": 3784.1147132993383,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1680.0,
+        "gas_rate_mscf_d": 3625.0932934411453,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1700.0,
+        "gas_rate_mscf_d": 3462.1150048863456,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1720.0,
+        "gas_rate_mscf_d": 3294.948836800734,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1740.0,
+        "gas_rate_mscf_d": 3123.3277802981384,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1760.0,
+        "gas_rate_mscf_d": 2946.939934455724,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1780.0,
+        "gas_rate_mscf_d": 2765.4164639121896,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1800.0,
+        "gas_rate_mscf_d": 2578.3148960102126,
+        "within_tested_range": true
+      },
+      {
+        "flowing_bhp_psia": 1820.0,
+        "gas_rate_mscf_d": 2385.0952891804673,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1840.0,
+        "gas_rate_mscf_d": 2185.0850641132492,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1860.0,
+        "gas_rate_mscf_d": 1977.4249372792126,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1880.0,
+        "gas_rate_mscf_d": 1760.9814748955725,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1900.0,
+        "gas_rate_mscf_d": 1534.1961921686757,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1920.0,
+        "gas_rate_mscf_d": 1294.8017840020898,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1940.0,
+        "gas_rate_mscf_d": 1039.2202448659518,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1960.0,
+        "gas_rate_mscf_d": 761.0289546789975,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 1980.0,
+        "gas_rate_mscf_d": 445.5236063223448,
+        "within_tested_range": false
+      },
+      {
+        "flowing_bhp_psia": 2000.0,
+        "gas_rate_mscf_d": 0.0,
+        "within_tested_range": false
+      }
+    ]
+  },
+  "issues": [],
+  "limitations": [
+    "Rawlins\u2013Schellhardt is an empirical deliverability relationship, not a rigorous flow model.",
+    "Assumes stabilised flow-after-flow data. Isochronal tests are not supported.",
+    "Applicability depends on the reservoir and gas-flow conditions of the test.",
+    "Pressure-squared is a simplification (constant \u03bcZ), least reliable at high reservoir pressure.",
+    "Gas pseudopressure analysis is the more rigorous alternative.",
+    "C and n describe the tested conditions and may change as the well depletes.",
+    "AOF is a theoretical extrapolation to 0 psia, not an operating rate. Uncertainty grows with extrapolation.",
+    "R\u00b2 and RMSE are on the natural-log scale, not on gas rate.",
+    "Pressures must be absolute (psia)."
+  ]
+}

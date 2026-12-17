@@ -1,0 +1,73 @@
+.issues {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.issues td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+.issues tr:first-child td {
+  border-top: 1px solid var(--rule);
+}
+
+.issues__tag {
+  width: 58px;
+}
+
+.issues__tag span {
+  display: inline-block;
+  min-width: 44px;
+  padding: 1px 0;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.issues__row--error .issues__tag span {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--sheet);
+}
+
+.issues__row--warning .issues__tag span {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.issues__where {
+  width: 170px;
+  padding-top: 11px !important;
+}
+
+.issues__message {
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .issues tr {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .issues td {
+    border: 0 !important;
+  }
+
+  .issues__where {
+    width: auto;
+  }
+
+  .issues__message {
+    grid-column: 1 / -1;
+    padding-top: 0 !important;
+  }
+
+  .issues tr:first-child {
+    border-top: 1px solid var(--rule);
+  }
+}

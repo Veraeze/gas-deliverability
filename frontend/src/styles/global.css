@@ -1,0 +1,91 @@
+/* Visual direction: an instrument datasheet.
+   A white sheet with ruled cells, numbered sections, small uppercase
+   labels and monospaced numerals. One signal colour (vermilion) marks
+   the fitted model; diagonal hatching marks anything extrapolated. */
+
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  --canvas: #e6e7e9;
+  --sheet: #ffffff;
+  --ink: #16181b;
+  --ink-2: #4a4f57;
+  --ink-3: #7b818a;
+  --rule: #16181b;
+  --hairline: #c9ccd1;
+  --hairline-soft: #e3e5e8;
+  --fill: #f4f5f6;
+  --signal: #d4441c;
+  --signal-soft: #fbe9e3;
+  --error: #b42318;
+  --error-soft: #fdeceb;
+  --warning: #8a5a00;
+  --warning-soft: #fff5dc;
+  --ok: #1f6b3a;
+  --hatch: repeating-linear-gradient(135deg, transparent 0 6px, rgba(22, 24, 27, 0.07) 6px 7px);
+
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Engineering symbols (n, q, Pwf, Δp²) keep their case inside uppercase labels. */
+.sym {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-style: italic;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}

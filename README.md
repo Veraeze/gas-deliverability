@@ -5,7 +5,7 @@ equation to multi-rate test data, reports C, n, log-scale fit statistics and
 theoretical AOF, and plots the deliverability curve. React + TypeScript,
 FastAPI, NumPy/SciPy.
 
-> Work in progress. Milestone 3 of 6: backend API.
+> Work in progress. Milestone 4 of 6: frontend. Charts, the pressure calculator and the report arrive in Milestone 5.
 > The full README (method, limitations, API, screenshots) arrives in Milestone 6.
 
 ## Method in one line
@@ -42,6 +42,17 @@ Example requests are in `backend/examples/`. Every input problem returns
 HTTP 422 as `{"status": "validation_failed", "issues": [...]}`, each issue
 naming the test and field it concerns.
 
+## Frontend setup (Node 22.12 or newer)
+
+Start the backend first (above), then in a second terminal:
+
+    cd frontend
+    npm install
+    npm run dev
+
+Open http://localhost:5173. Vite forwards `/api` requests to the backend on
+port 8000. Other commands: `npm test`, `npm run build`, `npm run lint`.
+
 ## Backend layout so far
 
 | Folder | Purpose |
@@ -56,3 +67,14 @@ naming the test and field it concerns.
 | `tests/` | pytest suites; synthetic datasets documented in `tests/fixtures/README.md` |
 
 The engineering modules do not import FastAPI and are tested without a server.
+
+## Frontend layout so far
+
+| Folder | Purpose |
+| --- | --- |
+| `src/types/api.ts` | TypeScript mirror of the API request and response models |
+| `src/api/client.ts` | calls the API; every call ends as ok, invalid (422) or failed |
+| `src/forms/` | well, reservoir and test-observation inputs; text is parsed, never corrected |
+| `src/results/` | summary, parameters, fit table, engineering notes, limitations |
+| `src/components/` | title block, section headings, ruled input cells |
+| `test/` | Vitest + React Testing Library; `test/fixtures/` holds real API responses |

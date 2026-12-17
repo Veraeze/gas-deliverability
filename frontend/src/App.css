@@ -1,0 +1,159 @@
+.sheet {
+  max-width: 1320px;
+  margin: 24px auto;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+}
+
+.inputs {
+  padding: 24px 24px 28px;
+  border-right: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.form-section + .form-section {
+  margin-top: 26px;
+}
+
+.cell-grid {
+  display: grid;
+  padding: 0 1px 1px 0;
+}
+
+.cell-grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.inputs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 2px solid var(--rule);
+}
+
+.primary-button {
+  padding: 11px 22px;
+  border: 0;
+  background: var(--ink);
+  color: var(--sheet);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary-button::after {
+  content: ' →';
+  color: var(--signal);
+}
+
+.primary-button:hover {
+  background: #000;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.text-button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--signal);
+}
+
+.text-button--quiet {
+  color: var(--ink-2);
+  border-bottom-color: transparent;
+}
+
+.results {
+  min-width: 0;
+  padding: 24px 28px 36px;
+}
+
+.results__section + .results__section {
+  margin-top: 30px;
+}
+
+.results__lead {
+  margin: 0 0 14px;
+}
+
+.results__status {
+  margin: 28px 0;
+  font-family: var(--mono);
+  color: var(--ink-2);
+}
+
+.results__clear {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ok);
+}
+
+.notice {
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.notice--error {
+  border: 3px double var(--error);
+  color: var(--error);
+}
+
+.notice--stale {
+  border: 1px solid var(--warning);
+  background: var(--warning-soft) !important;
+  color: var(--warning);
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inputs {
+    border-right: 0;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .inputs > * {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet {
+    margin: 0;
+    border: 0;
+  }
+
+  .inputs,
+  .results {
+    padding: 18px 14px 24px;
+  }
+
+  .cell-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}

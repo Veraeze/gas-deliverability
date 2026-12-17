@@ -73,7 +73,7 @@ def test_invalid_inputs_raise_with_all_issues(make_request):
 
 def test_limitations_are_included(make_request):
     limitations = " ".join(run_analysis(make_request()).limitations)
-    for phrase in ["empirical", "pseudopressure", "flow-after-flow", "AOF is a theoretical", "natural-log scale"]:
+    for phrase in ["empirical", "pseudopressure", "flow-after-flow", "AOF is a theoretical", "natural-log scale", "high reservoir pressure", "may change"]:
         assert phrase in limitations
 
 

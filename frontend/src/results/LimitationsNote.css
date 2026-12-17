@@ -1,0 +1,22 @@
+.limitations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.limitations li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .limitations {
+    grid-template-columns: 1fr;
+  }
+}

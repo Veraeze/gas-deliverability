@@ -1,0 +1,21 @@
+{
+  "status": "validation_failed",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "PWF_NOT_BELOW_PR",
+      "message": "Test 3: flowing bottom-hole pressure (2,050 psia) must be lower than the reservoir pressure (2,000 psia).",
+      "test_id": "3",
+      "row": 3,
+      "field": "flowing_bhp_psia"
+    },
+    {
+      "severity": "warning",
+      "code": "THREE_POINTS_ONLY",
+      "message": "Only 3 points in the fit, so confidence in C and n is limited. Four or more is preferred.",
+      "test_id": null,
+      "row": null,
+      "field": null
+    }
+  ]
+}

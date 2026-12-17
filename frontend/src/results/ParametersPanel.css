@@ -1,0 +1,82 @@
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--hairline);
+}
+
+.readout {
+  padding: 10px 12px 12px;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.readout__value {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.readout__exp {
+  font-size: 18px;
+}
+
+.readout__exp sup {
+  font-size: 12px;
+}
+
+.readout__unit {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.readout__note {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.readout__note sup {
+  font-size: 9.5px;
+}
+
+/* AOF spans the full width. The hatching is this app's mark for
+   anything extrapolated beyond the tested data. */
+.readout--aof {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 170px auto 1fr;
+  align-items: baseline;
+  gap: 4px 20px;
+  background: var(--hatch);
+}
+
+.readout--aof .readout__value {
+  margin: 0;
+  color: var(--signal);
+}
+
+.readout--aof .readout__note {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.readout__value--none {
+  font-family: var(--sans);
+  font-size: 18px;
+  color: var(--error) !important;
+}
+
+@media (max-width: 900px) {
+  .readouts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .readout--aof {
+    grid-template-columns: 1fr;
+  }
+}
