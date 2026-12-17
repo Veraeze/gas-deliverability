@@ -14,7 +14,7 @@ from app.api.routes import analyses, health, reports, scenarios
 app = FastAPI(
     title="gas-deliverability API",
     description="Rawlins\u2013Schellhardt back-pressure analysis of multi-rate gas well tests.",
-    version="0.5.0",
+    version="1.0.0",
 )
 
 register_error_handlers(app)
